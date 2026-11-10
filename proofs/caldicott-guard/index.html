@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CaldicottGuard: Zero-Knowledge In-Browser PID Sanitizer & Audit Engine</title>
+  <title>CaldicottGuard: In-browser patient-identifier redaction tool</title>
+  <meta name="description" content="In-browser patient-identifier redaction tool. A prototype to help redact identifiers before sharing. Not a substitute for your organisation's information governance review.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -501,7 +502,7 @@
       color: var(--red-alert);
     }
 
-    /* Audit Certificate Footer Block */
+    /* Audit record hash block */
     .hash-block {
       background: var(--bg-base);
       border: 1px solid var(--border-crisp);
@@ -519,6 +520,18 @@
       margin-bottom: 4px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
+    }
+
+    .prototype-note {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      max-width: 46rem;
+      line-height: 1.45;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
     }
 
     /* Toast Notification */
@@ -551,11 +564,12 @@
     <div class="masthead-inner">
       <div class="brand-block">
         <h1>CaldicottGuard</h1>
-        <div class="tagline">NHS Data Governance &amp; Zero-Knowledge PID Redaction Engine</div>
+        <div class="tagline">In-browser patient-identifier redaction tool</div>
+        <p class="prototype-note">A prototype to help redact identifiers before sharing. Not a substitute for your organisation's information governance review.</p>
       </div>
       <div class="security-badge" id="security-badge">
         <div class="status-dot"></div>
-        <span id="network-status">AIR-GAPPED: 0 Network Requests</span>
+        <span id="network-status">IN-BROWSER: 0 Network Requests</span>
       </div>
     </div>
   </header>
@@ -580,8 +594,8 @@
         <div class="metric-val" id="metric-parties">0</div>
       </div>
       <div class="metric-card">
-        <div class="metric-label">Audit Certificate Status</div>
-        <div class="metric-val" id="metric-cert-status" style="color: var(--green-verified);">IMMUTABLE</div>
+        <div class="metric-label">Audit Record</div>
+        <div class="metric-val" id="metric-cert-status" style="color: var(--green-verified);">hashed locally</div>
       </div>
     </div>
   </section>
@@ -633,7 +647,7 @@
           <span class="card-subtitle">SHA-256 Client-Side Signature</span>
         </div>
         <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
-          Every redaction session is hashed locally in your browser using the Web Crypto API. This generates an immutable audit record for your Caldicott Guardian verifying data transformation without revealing patient identities.
+          Every redaction session is hashed locally in your browser using the Web Crypto API. This generates a tamper-evident SHA-256 record of the before and after text.
         </p>
         <div class="hash-block">
           <div class="hash-title">Raw Input Document Fingerprint:</div>
@@ -654,28 +668,28 @@
       <div class="audit-card">
         <div class="card-header">
           <h2 class="card-title">Caldicott Standards</h2>
-          <span class="card-subtitle">Statutory Verification</span>
+          <span class="card-subtitle">Caldicott-aligned checks</span>
         </div>
         <ul class="caldicott-list">
           <li class="caldicott-item passed">
             <span class="check-mark">&#10003;</span>
-            <span><strong>Principle 1 (Justify Purpose):</strong> Scrubbing limits secondary disclosure risks.</span>
+            <span><strong>Principle 1 (Justify Purpose):</strong> helps limit secondary disclosure by redacting identifiers before sharing.</span>
           </li>
           <li class="caldicott-item passed">
             <span class="check-mark">&#10003;</span>
-            <span><strong>Principle 2 (Do Not Use PID):</strong> All NHS numbers and direct identities tokenized.</span>
+            <span><strong>Principle 2 (Do Not Use PID):</strong> helps remove direct identifiers such as NHS numbers.</span>
           </li>
           <li class="caldicott-item passed">
             <span class="check-mark">&#10003;</span>
-            <span><strong>Principle 3 (Minimum Necessary):</strong> Clinical symptoms and dosages preserved intact.</span>
+            <span><strong>Principle 3 (Minimum Necessary):</strong> helps keep clinical symptoms and dosages while redacting identifiers.</span>
           </li>
           <li class="caldicott-item passed">
             <span class="check-mark">&#10003;</span>
-            <span><strong>Principle 4 (Strict Need-to-Know):</strong> Third-party family members and bystander references masked.</span>
+            <span><strong>Principle 4 (Strict Need-to-Know):</strong> helps mask third-party family and bystander references.</span>
           </li>
           <li class="caldicott-item passed">
             <span class="check-mark">&#10003;</span>
-            <span><strong>Principle 7 (Safe Data Sharing):</strong> Air-gapped pipeline removes multi-agency export liability.</span>
+            <span><strong>Principle 7 (Safe Data Sharing):</strong> Runs fully in the browser; no data leaves the device.</span>
           </li>
         </ul>
       </div>
@@ -723,14 +737,14 @@
       <!-- Export Certificate Card -->
       <div class="audit-card">
         <div class="card-header">
-          <h2 class="card-title">Audit Certificate</h2>
+          <h2 class="card-title">Audit Record</h2>
           <span class="card-subtitle">JSON Schema v1.2</span>
         </div>
         <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
-          Export a signed Caldicott compliance certificate containing entity statistics, timestamp, and SHA-256 hashes for your Information Governance file.
+          Export a redaction audit record containing entity statistics, timestamp, and SHA-256 hashes.
         </p>
         <button class="btn-primary" style="width: 100%;" onclick="downloadAuditCertificate()">
-          Download Audit Certificate (.json)
+          Download redaction audit record (.json)
         </button>
       </div>
 
@@ -803,7 +817,7 @@ Audit Notes: All specimen batches reconciled against Standing Financial Instruct
         networkRequestCount = resources.length;
         const statusEl = document.getElementById('network-status');
         if (networkRequestCount === 0) {
-          statusEl.textContent = "AIR-GAPPED: 0 Network Requests";
+          statusEl.textContent = "IN-BROWSER: 0 Network Requests";
           statusEl.style.color = "var(--green-verified)";
         } else {
           statusEl.textContent = `LOCAL CACHE: ${networkRequestCount} Local Cache Hits`;
@@ -1153,10 +1167,10 @@ Audit Notes: All specimen batches reconciled against Standing Financial Instruct
       const cleanHash = await calculateSha256(cleanTextOutput);
 
       const certificate = {
-        complianceStandard: "Caldicott Principles & UK GDPR Data Protection Act 2018",
-        generator: "CaldicottGuard v1.0.0 (Zero-Knowledge In-Browser Engine)",
+        complianceStandard: "Caldicott-aligned checks (prototype; not a compliance certification)",
+        generator: "CaldicottGuard v1.0.0 (in-browser patient-identifier redaction tool)",
         timestampUtc: new Date().toISOString(),
-        networkIsolationStatus: "VERIFIED_AIR_GAPPED (0 Outbound Bytes)",
+        networkIsolationStatus: "Processed in the browser; this tool does not upload the text",
         cryptographicProof: {
           inputHashSha256: rawHash,
           outputHashSha256: cleanHash
@@ -1179,10 +1193,10 @@ Audit Notes: All specimen batches reconciled against Standing Financial Instruct
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Caldicott_Audit_Certificate_${Date.now()}.json`;
+      a.download = `Caldicott_Audit_Record_${Date.now()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Audit Certificate exported.");
+      showToast("Redaction audit record exported.");
     }
 
     function resetEditor() {
