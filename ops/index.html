@@ -80,6 +80,7 @@
       color: var(--muted);
       cursor: pointer;
     }
+    .lane-sep { display: inline-block; width: 1px; height: 12px; background: var(--rule-strong); margin: 0 2px; }
     .lane-btn:hover { color: var(--text); }
     .lane-btn[aria-pressed="true"] {
       color: var(--accent-ink);
@@ -3807,6 +3808,14 @@ If a folder is empty, say so plainly and move on.
                 "dictation-exhaust"
             ]
         },
+        "learning": {
+            "label": "Learning",
+            "h": "Notes in progress on how energy, silicon and the cost of AI connect, with pieces you can interact with",
+            "ids": [
+                "learning-energy-compute",
+                "learning-seeing-the-heat"
+            ]
+        },
         "ai-deployment": {
             "label": "AI Deployment & Floor Reality",
             "h": "Frames customer operations reality into AI workflow designs and deploys them where the exceptions live",
@@ -3827,6 +3836,9 @@ If a folder is empty, say so plainly and move on.
         "ops",
         "ai-ops",
         "commercial"
+    ],
+    "SHELF": [
+        "learning"
     ],
     "DEFAULT": "all"
 }
@@ -3852,13 +3864,23 @@ If a folder is empty, say so plainly and move on.
         lbl.textContent = 'View:';
         bar.appendChild(lbl);
 
+        var shelf = D.SHELF || [];
         var items = ['all'].concat(
-          (activeKey !== 'all' && D.LINKS[activeKey] && D.NAV.indexOf(activeKey) === -1)
+          (activeKey !== 'all' && D.LINKS[activeKey] && D.NAV.indexOf(activeKey) === -1 && shelf.indexOf(activeKey) === -1)
             ? [activeKey].concat(D.NAV)
             : D.NAV
-        );
+        ).concat(['|'], shelf);
 
         items.forEach(function(key) {
+          if (key === '|') {
+            if (shelf.length) {
+              var sep = document.createElement('span');
+              sep.className = 'lane-sep';
+              sep.setAttribute('aria-hidden', 'true');
+              bar.appendChild(sep);
+            }
+            return;
+          }
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'lane-btn';
@@ -3887,7 +3909,10 @@ If a folder is empty, say so plainly and move on.
               s.classList.add('lane-hidden');
             }
           });
-          groupHeaders.forEach(function(g) { g.classList.add('lane-hidden'); });
+          groupHeaders.forEach(function(g) {
+            var holdsVisible = g.querySelector && g.querySelector('section.item:not(.lane-hidden)');
+            if (holdsVisible) { g.classList.remove('lane-hidden'); } else { g.classList.add('lane-hidden'); }
+          });
           if (notice && noticeText) {
             noticeText.textContent = cfg.label + ': ' + cfg.h + ' (' + cfg.ids.length + ' pieces)';
             notice.classList.add('is-active');

@@ -56,6 +56,11 @@ if (!Array.isArray(data.NAV) || data.NAV.length > 5) {
   }
 }
 
+// 4. SHELF check: separate tabs (e.g. learning) must exist in LINKS; they sit outside the 5-lane NAV cap
+for (const slug of data.SHELF || []) {
+  if (!data.LINKS[slug]) errors.push(`SHELF references unknown slug: "${slug}"`);
+}
+
 if (errors.length) {
   console.error('LINK CONTRACT FAILED:\n- ' + errors.join('\n- '));
   process.exit(1);
