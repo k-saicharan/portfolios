@@ -934,14 +934,7 @@
     </header>
 
     <div class="explore-label">Field Notebook &amp; Systems Trail</div>
-    <nav class="lane-bar" aria-label="Filter work by lane">
-      <span class="lane-bar-label">View:</span>
-      <button type="button" class="lane-btn" data-lane="all" aria-pressed="true">All Work</button>
-      <button type="button" class="lane-btn" data-lane="ops" aria-pressed="false">Ops &amp; Logistics</button>
-      <button type="button" class="lane-btn" data-lane="health" aria-pressed="false">Health &amp; Systems</button>
-      <button type="button" class="lane-btn" data-lane="commercial" aria-pressed="false">Commercial &amp; Analyst</button>
-      <button type="button" class="lane-btn" data-lane="ai-ops" aria-pressed="false">AI-Ops &amp; Generalist</button>
-    </nav>
+    <nav class="lane-bar" id="lane-bar" aria-label="Filter work by lane"></nav>
     <div class="lane-notice" id="lane-notice" role="status" aria-live="polite">
       <span id="lane-notice-text"></span>
       <button type="button" id="lane-reset-btn">Show all work</button>
@@ -3517,41 +3510,78 @@ If a folder is empty, say so plainly and move on.
       });
     })();
 
-    // Lane deep-link router (?lane=ops | health | commercial | ai-ops)
+  </script>
+  <script type="application/json" id="links">
+  {
+    "LINKS": {
+      "ops": {
+        "label": "Ops & Logistics",
+        "h": "Diagnosing floor friction and building working tools for exception-heavy physical operations",
+        "ids": ["missing-piece", "on-the-floor", "inventoryvision", "two-schemes-one-island", "ewm-gap-pack"]
+      },
+      "health": {
+        "label": "Health & Systems",
+        "h": "Translating clinical governance, privacy boundaries, and patient workflows into verifiable software prototypes",
+        "ids": ["missing-piece", "caldicott-guard", "carekit", "heard"]
+      },
+      "commercial": {
+        "label": "Commercial & Analyst",
+        "h": "Tracing operational anomalies, numeric fidelity, and root-cause evidence across commercial systems",
+        "ids": ["missing-piece", "systems-brief", "number-fidelity", "ghost-shelf", "two-schemes-one-island"]
+      },
+      "ai-ops": {
+        "label": "AI-Ops & Generalist",
+        "h": "Building multi-agent workflows, automated triage loops, and working AI prototypes from operational ground truth",
+        "ids": ["missing-piece", "autopilot", "closing-the-loop", "inventoryvision", "dictation-exhaust", "systems-brief"]
+      }
+    },
+    "NAV": ["ops", "ai-ops", "commercial", "health"],
+    "DEFAULT": "all"
+  }
+  </script>
+  <script>
+    // Append-only lane router (?lane=<slug>; frozen slugs stay resolvable forever even after removal from NAV)
     (function() {
-      var LANES = {
-        ops: {
-          label: 'Ops & Logistics',
-          ids: ['missing-piece', 'on-the-floor', 'inventoryvision', 'two-schemes-one-island', 'ewm-gap-pack']
-        },
-        health: {
-          label: 'Health & Systems',
-          ids: ['missing-piece', 'caldicott-guard', 'carekit', 'heard']
-        },
-        commercial: {
-          label: 'Commercial & Analyst',
-          ids: ['missing-piece', 'systems-brief', 'number-fidelity', 'ghost-shelf', 'two-schemes-one-island']
-        },
-        'ai-ops': {
-          label: 'AI-Ops & Generalist',
-          ids: ['missing-piece', 'autopilot', 'closing-the-loop', 'inventoryvision', 'dictation-exhaust', 'systems-brief']
-        }
-      };
-
-      var btns = document.querySelectorAll('.lane-btn');
+      var manifestEl = document.getElementById('links');
+      if (!manifestEl) return;
+      var D = JSON.parse(manifestEl.textContent);
+      var bar = document.getElementById('lane-bar');
       var notice = document.getElementById('lane-notice');
       var noticeText = document.getElementById('lane-notice-text');
       var resetBtn = document.getElementById('lane-reset-btn');
       var sections = document.querySelectorAll('.explore section.item');
       var groupHeaders = document.querySelectorAll('.explore .group-label, .explore #stupid-ideas');
 
-      function applyLane(lane, pushUrl) {
-        var cfg = LANES[lane];
-        var activeKey = cfg ? lane : 'all';
+      function renderNav(activeKey) {
+        if (!bar) return;
+        bar.innerHTML = '';
+        var lbl = document.createElement('span');
+        lbl.className = 'lane-bar-label';
+        lbl.textContent = 'View:';
+        bar.appendChild(lbl);
 
-        btns.forEach(function(b) {
-          b.setAttribute('aria-pressed', b.getAttribute('data-lane') === activeKey ? 'true' : 'false');
+        var items = ['all'].concat(
+          (activeKey !== 'all' && D.LINKS[activeKey] && D.NAV.indexOf(activeKey) === -1)
+            ? [activeKey].concat(D.NAV)
+            : D.NAV
+        );
+
+        items.forEach(function(key) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lane-btn';
+          btn.setAttribute('data-lane', key);
+          btn.setAttribute('aria-pressed', key === activeKey ? 'true' : 'false');
+          btn.textContent = key === 'all' ? 'All Work' : D.LINKS[key].label;
+          btn.addEventListener('click', function() { applyLane(key, true); });
+          bar.appendChild(btn);
         });
+      }
+
+      function applyLane(lane, pushUrl) {
+        var cfg = D.LINKS[lane];
+        var activeKey = cfg ? lane : 'all';
+        renderNav(activeKey);
 
         if (!cfg) {
           sections.forEach(function(s) { s.classList.remove('lane-hidden'); });
@@ -3567,7 +3597,7 @@ If a folder is empty, say so plainly and move on.
           });
           groupHeaders.forEach(function(g) { g.classList.add('lane-hidden'); });
           if (notice && noticeText) {
-            noticeText.textContent = 'Filtered view: ' + cfg.label + ' (' + cfg.ids.length + ' selected pieces)';
+            noticeText.textContent = cfg.label + ': ' + cfg.h + ' (' + cfg.ids.length + ' pieces)';
             notice.classList.add('is-active');
           }
         }
@@ -3583,23 +3613,13 @@ If a folder is empty, say so plainly and move on.
         }
       }
 
-      btns.forEach(function(b) {
-        b.addEventListener('click', function() {
-          applyLane(b.getAttribute('data-lane'), true);
-        });
-      });
       if (resetBtn) {
-        resetBtn.addEventListener('click', function() {
-          applyLane('all', true);
-        });
+        resetBtn.addEventListener('click', function() { applyLane('all', true); });
       }
 
       var initial = new URLSearchParams(window.location.search).get('lane');
-      if (initial && LANES[initial]) {
-        applyLane(initial, false);
-      }
+      applyLane(initial && D.LINKS[initial] ? initial : D.DEFAULT, false);
     })();
-
   </script>
 </body>
 </html>
