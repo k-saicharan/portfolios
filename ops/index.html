@@ -47,6 +47,68 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Archival lane router (URL ?lane= deep-linking) */
+    .lane-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+      padding: 10px 0 12px;
+      margin: 0 0 18px;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lane-bar-label {
+      color: var(--muted);
+      opacity: 0.8;
+      margin-right: 4px;
+    }
+    .lane-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 1.5px solid transparent;
+      padding: 2px 0;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lane-btn:hover { color: var(--text); }
+    .lane-btn[aria-pressed="true"] {
+      color: var(--accent-ink);
+      border-bottom-color: var(--accent);
+      font-weight: 500;
+    }
+    .lane-notice {
+      display: none;
+      margin: -6px 0 22px;
+      padding: 8px 12px;
+      background: var(--paper-well);
+      border-left: 2px solid var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .lane-notice.is-active { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .lane-notice button {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--accent-ink);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .lane-hidden { display: none !important; }
+
     /* Left notebook margin ruler */
     .ruler {
       position: fixed;
@@ -861,7 +923,7 @@
 
     <header class="masthead">
       <div class="reading-no">
-        <span><strong>Sai Charan</strong> · London · 2026</span>
+        <span><strong>Sai Charan</strong> · 2026</span>
         <a href="mailto:saicharan9977@gmail.com">saicharan9977@gmail.com</a>
       </div>
       <div class="calibration-strip" aria-hidden="true"></div>
@@ -872,6 +934,18 @@
     </header>
 
     <div class="explore-label">Field Notebook &amp; Systems Trail</div>
+    <nav class="lane-bar" aria-label="Filter work by lane">
+      <span class="lane-bar-label">View:</span>
+      <button type="button" class="lane-btn" data-lane="all" aria-pressed="true">All Work</button>
+      <button type="button" class="lane-btn" data-lane="ops" aria-pressed="false">Ops &amp; Logistics</button>
+      <button type="button" class="lane-btn" data-lane="health" aria-pressed="false">Health &amp; Systems</button>
+      <button type="button" class="lane-btn" data-lane="commercial" aria-pressed="false">Commercial &amp; Analyst</button>
+      <button type="button" class="lane-btn" data-lane="ai-ops" aria-pressed="false">AI-Ops &amp; Generalist</button>
+    </nav>
+    <div class="lane-notice" id="lane-notice" role="status" aria-live="polite">
+      <span id="lane-notice-text"></span>
+      <button type="button" id="lane-reset-btn">Show all work</button>
+    </div>
     <div class="explore">
 
       <!-- =================================================================
@@ -1067,7 +1141,7 @@
               <div class="specimen-card specimen-stacked" data-base-transform="rotate(-2deg)" style="top: 24px; left: 14px; width: 236px; transform: rotate(-2deg); z-index: 2;">
                 <div class="card-tag">02 · STACKED SHIFT HUD</div>
                 <div class="card-title">
-                  <img src="../stacked/assets/icon.png" width="18" height="18" alt="Stacked" style="border-radius: 4px; vertical-align: -2px; margin-right: 6px;">Stacked on Shift
+                  <img src="./stacked/assets/icon.png" width="18" height="18" alt="Stacked" style="border-radius: 4px; vertical-align: -2px; margin-right: 6px;">Stacked on Shift
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; background: var(--bg); padding: 8px; border: 1px solid var(--rule-strong);">
                   <div>
@@ -1153,7 +1227,7 @@
             <div class="iv-drift-note">
               <p>I started as a picker in a beverage 3PL warehouse. After shifts I logged what had surprised me or made me wonder why. Those notes became a system: field logs in, domain pages out. Later observations started landing on earlier ones. That compounding is how I learned the floor: picking, voice kit, waves, exceptions, how work actually moves.</p>
               <h3 class="sub-link-head"><a href="https://github.com/k-saicharan/stacked-public" target="_blank" rel="noopener" class="title-link"><span class="title-text">Stacked</span> <span class="link-badge">github.com/k-saicharan/stacked-public ↗</span></a></h3>
-              <p>From those logs came Stacked (<a href="../stacked/index.html" class="inline-chip">about ↗</a> · <a href="https://k-saicharan.github.io/stacked-public/show.html" target="_blank" rel="noopener" class="inline-chip">join pilot ↗</a>): a phone app I use on shift to log pallets, watch items-per-hour live, and keep rotating schedules straight. Local-first. Optional anonymous sync.</p>
+              <p>From those logs came Stacked (<a href="./stacked/index.html" class="inline-chip">about ↗</a> · <a href="https://k-saicharan.github.io/stacked-public/show.html" target="_blank" rel="noopener" class="inline-chip">join pilot ↗</a>): a phone app I use on shift to log pallets, watch items-per-hour live, and keep rotating schedules straight. Local-first. Optional anonymous sync.</p>
               <p>Upstream is a clean personal record of what the shift produced while I was still in it. Downstream, if usage grows, those logs become material for harder picking questions: sequences that serve aggregate throughput, with the worker as an input rather than the whole target. That thread stays open until the data is real.</p>
               <h3 class="sub-link-head"><a href="https://github.com/k-saicharan/sap-voice-middleware" target="_blank" rel="noopener" class="title-link"><span class="title-text">Voice</span> <span class="link-badge">github.com/k-saicharan/sap-voice-middleware ↗</span></a> <a href="https://sap-voice-middleware.vercel.app" target="_blank" rel="noopener" class="inline-chip">live showcase ↗</a></h3>
               <p>Spoken quantity confirms are the brittle step under warehouse noise. I traced the failure to the speech layer sitting on the warehouse system, then built a thin middleware demo that corrects before the core stack sees the utterance; core left untouched. Later a language-pack path opened. Proposed and researched. Stacked is what I run; this path is direction until a site moment installs something.</p>
@@ -1479,7 +1553,7 @@
           <div class="gauge built"></div>
           <span>EVAL</span>
         </div>
-        <h2 class="item-title"><a href="../proofs/number-fidelity/" class="title-link"><span class="title-text">Right meaning, wrong number</span> <span class="link-badge">Open eval ↗</span></a></h2>
+        <h2 class="item-title"><a href="./proofs/number-fidelity/" class="title-link"><span class="title-text">Right meaning, wrong number</span> <span class="link-badge">Open eval ↗</span></a></h2>
         <p class="teaser">In a voice confirm, the only words that matter are the numbers. No audio is recorded and no model has been scored yet.</p>
 
         <div class="iv-workbench">
@@ -1571,7 +1645,7 @@
           <div class="gauge built"></div>
           <span>BRIEF</span>
         </div>
-        <h2 class="item-title"><a href="../proofs/two-schemes-one-island/" class="title-link"><span class="title-text">Two deposit schemes, one island</span> <span class="link-badge">Open memo ↗</span></a></h2>
+        <h2 class="item-title"><a href="./proofs/two-schemes-one-island/" class="title-link"><span class="title-text">Two deposit schemes, one island</span> <span class="link-badge">Open memo ↗</span></a></h2>
         <p class="teaser">From 1 October 2027, Northern Ireland packs carry their own deposit too. The risk changes from "deposit vs none" to "the wrong deposit".</p>
 
         <div class="iv-workbench">
@@ -1670,7 +1744,7 @@
           <div class="gauge built"></div>
           <span>TEMPLATE</span>
         </div>
-        <h2 class="item-title"><a href="../proofs/ewm-gap-pack/" class="title-link"><span class="title-text">Floor flow to EWM gap pack</span> <span class="link-badge">Open template ↗</span></a></h2>
+        <h2 class="item-title"><a href="./proofs/ewm-gap-pack/" class="title-link"><span class="title-text">Floor flow to EWM gap pack</span> <span class="link-badge">Open template ↗</span></a></h2>
         <p class="teaser">When a warehouse moves from SAP WM to EWM, its data migrates but its handheld scanner logic does not. A real pack uses observed flows.</p>
 
         <div class="iv-workbench">
@@ -1769,7 +1843,7 @@
           <div class="gauge built"></div>
           <span>CONCEPT</span>
         </div>
-        <h2 class="item-title"><a href="../proofs/ghost-shelf/" class="title-link"><span class="title-text">The ghost shelf</span> <span class="link-badge">Open artifact ↗</span></a></h2>
+        <h2 class="item-title"><a href="./proofs/ghost-shelf/" class="title-link"><span class="title-text">The ghost shelf</span> <span class="link-badge">Open artifact ↗</span></a></h2>
         <p class="teaser">Shoppers click an ad, land on "out of stock", and leave annoyed. The idea: an ad that tells you the truth before you tap.</p>
 
         <div class="iv-workbench">
@@ -2072,7 +2146,7 @@
           <div class="gauge built"></div>
           <span>LIVE UTILITY</span>
         </div>
-        <h2 class="item-title"><a href="../proofs/caldicott-guard/" class="title-link"><span class="title-text">CaldicottGuard</span> <span class="link-badge">Open live tool ↗</span></a></h2>
+        <h2 class="item-title"><a href="./proofs/caldicott-guard/" class="title-link"><span class="title-text">CaldicottGuard</span> <span class="link-badge">Open live tool ↗</span></a></h2>
         <p class="teaser">Zero-knowledge, air-gapped in-browser data governance engine. Runs Modulus-11 NHS number validation and deterministic PID tokenization with SHA-256 cryptographic audit proof.</p>
 
         <div class="iv-workbench">
@@ -3441,6 +3515,89 @@ If a folder is empty, say so plainly and move on.
         card.addEventListener('pointerup', stopDrag);
         card.addEventListener('pointercancel', stopDrag);
       });
+    })();
+
+    // Lane deep-link router (?lane=ops | health | commercial | ai-ops)
+    (function() {
+      var LANES = {
+        ops: {
+          label: 'Ops & Logistics',
+          ids: ['missing-piece', 'on-the-floor', 'inventoryvision', 'two-schemes-one-island', 'ewm-gap-pack']
+        },
+        health: {
+          label: 'Health & Systems',
+          ids: ['missing-piece', 'caldicott-guard', 'carekit', 'heard']
+        },
+        commercial: {
+          label: 'Commercial & Analyst',
+          ids: ['missing-piece', 'systems-brief', 'number-fidelity', 'ghost-shelf', 'two-schemes-one-island']
+        },
+        'ai-ops': {
+          label: 'AI-Ops & Generalist',
+          ids: ['missing-piece', 'autopilot', 'closing-the-loop', 'inventoryvision', 'dictation-exhaust', 'systems-brief']
+        }
+      };
+
+      var btns = document.querySelectorAll('.lane-btn');
+      var notice = document.getElementById('lane-notice');
+      var noticeText = document.getElementById('lane-notice-text');
+      var resetBtn = document.getElementById('lane-reset-btn');
+      var sections = document.querySelectorAll('.explore section.item');
+      var groupHeaders = document.querySelectorAll('.explore .group-label, .explore #stupid-ideas');
+
+      function applyLane(lane, pushUrl) {
+        var cfg = LANES[lane];
+        var activeKey = cfg ? lane : 'all';
+
+        btns.forEach(function(b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-lane') === activeKey ? 'true' : 'false');
+        });
+
+        if (!cfg) {
+          sections.forEach(function(s) { s.classList.remove('lane-hidden'); });
+          groupHeaders.forEach(function(g) { g.classList.remove('lane-hidden'); });
+          if (notice) notice.classList.remove('is-active');
+        } else {
+          sections.forEach(function(s) {
+            if (cfg.ids.indexOf(s.id) !== -1) {
+              s.classList.remove('lane-hidden');
+            } else {
+              s.classList.add('lane-hidden');
+            }
+          });
+          groupHeaders.forEach(function(g) { g.classList.add('lane-hidden'); });
+          if (notice && noticeText) {
+            noticeText.textContent = 'Filtered view: ' + cfg.label + ' (' + cfg.ids.length + ' selected pieces)';
+            notice.classList.add('is-active');
+          }
+        }
+
+        if (pushUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          if (activeKey === 'all') {
+            url.searchParams.delete('lane');
+          } else {
+            url.searchParams.set('lane', activeKey);
+          }
+          window.history.replaceState({}, '', url.toString());
+        }
+      }
+
+      btns.forEach(function(b) {
+        b.addEventListener('click', function() {
+          applyLane(b.getAttribute('data-lane'), true);
+        });
+      });
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+          applyLane('all', true);
+        });
+      }
+
+      var initial = new URLSearchParams(window.location.search).get('lane');
+      if (initial && LANES[initial]) {
+        applyLane(initial, false);
+      }
     })();
 
   </script>

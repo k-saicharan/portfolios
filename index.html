@@ -47,6 +47,68 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Archival lane router (URL ?lane= deep-linking) */
+    .lane-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+      padding: 10px 0 12px;
+      margin: 0 0 18px;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lane-bar-label {
+      color: var(--muted);
+      opacity: 0.8;
+      margin-right: 4px;
+    }
+    .lane-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 1.5px solid transparent;
+      padding: 2px 0;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lane-btn:hover { color: var(--text); }
+    .lane-btn[aria-pressed="true"] {
+      color: var(--accent-ink);
+      border-bottom-color: var(--accent);
+      font-weight: 500;
+    }
+    .lane-notice {
+      display: none;
+      margin: -6px 0 22px;
+      padding: 8px 12px;
+      background: var(--paper-well);
+      border-left: 2px solid var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .lane-notice.is-active { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .lane-notice button {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--accent-ink);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .lane-hidden { display: none !important; }
+
     /* Left notebook margin ruler */
     .ruler {
       position: fixed;
@@ -861,7 +923,7 @@
 
     <header class="masthead">
       <div class="reading-no">
-        <span><strong>Sai Charan</strong> · London · 2026</span>
+        <span><strong>Sai Charan</strong> · 2026</span>
         <a href="mailto:saicharan9977@gmail.com">saicharan9977@gmail.com</a>
       </div>
       <div class="calibration-strip" aria-hidden="true"></div>
@@ -872,6 +934,18 @@
     </header>
 
     <div class="explore-label">Field Notebook &amp; Systems Trail</div>
+    <nav class="lane-bar" aria-label="Filter work by lane">
+      <span class="lane-bar-label">View:</span>
+      <button type="button" class="lane-btn" data-lane="all" aria-pressed="true">All Work</button>
+      <button type="button" class="lane-btn" data-lane="ops" aria-pressed="false">Ops &amp; Logistics</button>
+      <button type="button" class="lane-btn" data-lane="health" aria-pressed="false">Health &amp; Systems</button>
+      <button type="button" class="lane-btn" data-lane="commercial" aria-pressed="false">Commercial &amp; Analyst</button>
+      <button type="button" class="lane-btn" data-lane="ai-ops" aria-pressed="false">AI-Ops &amp; Generalist</button>
+    </nav>
+    <div class="lane-notice" id="lane-notice" role="status" aria-live="polite">
+      <span id="lane-notice-text"></span>
+      <button type="button" id="lane-reset-btn">Show all work</button>
+    </div>
     <div class="explore">
 
       <!-- =================================================================
@@ -3441,6 +3515,89 @@ If a folder is empty, say so plainly and move on.
         card.addEventListener('pointerup', stopDrag);
         card.addEventListener('pointercancel', stopDrag);
       });
+    })();
+
+    // Lane deep-link router (?lane=ops | health | commercial | ai-ops)
+    (function() {
+      var LANES = {
+        ops: {
+          label: 'Ops & Logistics',
+          ids: ['missing-piece', 'on-the-floor', 'inventoryvision', 'two-schemes-one-island', 'ewm-gap-pack']
+        },
+        health: {
+          label: 'Health & Systems',
+          ids: ['missing-piece', 'caldicott-guard', 'carekit', 'heard']
+        },
+        commercial: {
+          label: 'Commercial & Analyst',
+          ids: ['missing-piece', 'systems-brief', 'number-fidelity', 'ghost-shelf', 'two-schemes-one-island']
+        },
+        'ai-ops': {
+          label: 'AI-Ops & Generalist',
+          ids: ['missing-piece', 'autopilot', 'closing-the-loop', 'inventoryvision', 'dictation-exhaust', 'systems-brief']
+        }
+      };
+
+      var btns = document.querySelectorAll('.lane-btn');
+      var notice = document.getElementById('lane-notice');
+      var noticeText = document.getElementById('lane-notice-text');
+      var resetBtn = document.getElementById('lane-reset-btn');
+      var sections = document.querySelectorAll('.explore section.item');
+      var groupHeaders = document.querySelectorAll('.explore .group-label, .explore #stupid-ideas');
+
+      function applyLane(lane, pushUrl) {
+        var cfg = LANES[lane];
+        var activeKey = cfg ? lane : 'all';
+
+        btns.forEach(function(b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-lane') === activeKey ? 'true' : 'false');
+        });
+
+        if (!cfg) {
+          sections.forEach(function(s) { s.classList.remove('lane-hidden'); });
+          groupHeaders.forEach(function(g) { g.classList.remove('lane-hidden'); });
+          if (notice) notice.classList.remove('is-active');
+        } else {
+          sections.forEach(function(s) {
+            if (cfg.ids.indexOf(s.id) !== -1) {
+              s.classList.remove('lane-hidden');
+            } else {
+              s.classList.add('lane-hidden');
+            }
+          });
+          groupHeaders.forEach(function(g) { g.classList.add('lane-hidden'); });
+          if (notice && noticeText) {
+            noticeText.textContent = 'Filtered view: ' + cfg.label + ' (' + cfg.ids.length + ' selected pieces)';
+            notice.classList.add('is-active');
+          }
+        }
+
+        if (pushUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          if (activeKey === 'all') {
+            url.searchParams.delete('lane');
+          } else {
+            url.searchParams.set('lane', activeKey);
+          }
+          window.history.replaceState({}, '', url.toString());
+        }
+      }
+
+      btns.forEach(function(b) {
+        b.addEventListener('click', function() {
+          applyLane(b.getAttribute('data-lane'), true);
+        });
+      });
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+          applyLane('all', true);
+        });
+      }
+
+      var initial = new URLSearchParams(window.location.search).get('lane');
+      if (initial && LANES[initial]) {
+        applyLane(initial, false);
+      }
     })();
 
   </script>
