@@ -15,25 +15,25 @@
       --rule: rgba(232, 224, 210, 0.09);
       --rubric: #9c4634;
       --copper: #b38a5f;
-      --margin-w: 218px;
+      --margin-w: 270px;
     }
 
     * { box-sizing: border-box; }
 
-    html { scrollbar-color: var(--copper) var(--bg); scrollbar-width: thin; }
+    html { font-size: 18px; scrollbar-color: var(--copper) var(--bg); scrollbar-width: thin; }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
       font-family: 'EB Garamond', Georgia, serif;
-      font-size: 18.5px;
+      font-size: 21px;
       line-height: 1.82;
       -webkit-font-smoothing: antialiased;
     }
 
     .codex {
-      max-width: 980px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 92px 36px 140px;
       position: relative;
@@ -70,7 +70,7 @@
 
     .masthead .eyebrow {
       font-family: 'Space Mono', monospace;
-      font-size: 9.5px;
+      font-size: 12.5px;
       letter-spacing: 3.2px;
       text-transform: uppercase;
       color: var(--rubric);
@@ -92,7 +92,7 @@
 
     .masthead .subtitle {
       font-family: 'Cormorant Unicase', serif;
-      font-size: 11.5px;
+      font-size: 15.2px;
       letter-spacing: 0.8px;
       color: var(--ink-dim);
       max-width: 46ch;
@@ -130,7 +130,7 @@
 
     .plate {
       font-family: 'Cormorant Unicase', serif;
-      font-size: 10px;
+      font-size: 13.2px;
       letter-spacing: 2.6px;
       color: var(--rubric);
       display: block;
@@ -140,7 +140,7 @@
     .spec {
       display: block;
       font-family: 'Space Mono', monospace;
-      font-size: 9px;
+      font-size: 11.9px;
       letter-spacing: 1.4px;
       color: var(--ink-dim);
       margin: 2px 0;
@@ -215,7 +215,7 @@
       position: absolute;
       left: 38px;
       top: -13px;
-      font-size: 13px;
+      font-size: 17.2px;
       color: var(--rubric);
       font-family: 'Space Mono', monospace;
     }
@@ -295,7 +295,7 @@
       padding-top: 26px;
       border-top: 1px solid var(--rule);
       font-family: 'Space Mono', monospace;
-      font-size: 9.5px;
+      font-size: 12.5px;
       letter-spacing: 1.9px;
       text-transform: uppercase;
       color: var(--ink-dim);
@@ -325,7 +325,7 @@
     }
     .section-head .eyebrow {
       font-family: 'Space Mono', monospace;
-      font-size: 9.5px;
+      font-size: 12.5px;
       letter-spacing: 3.2px;
       text-transform: uppercase;
       color: var(--rubric);
@@ -349,7 +349,7 @@
     .lens { margin-bottom: 96px; }
     .lens-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 330px;
+      grid-template-columns: minmax(0, 1fr) 400px;
       column-gap: 40px;
       row-gap: 28px;
       align-items: start;
@@ -357,7 +357,7 @@
     .mode-row { display: flex; gap: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--rule); }
     .mode-btn, .film-btn, .lens-reset {
       font-family: 'Space Mono', monospace;
-      font-size: 10px;
+      font-size: 13.2px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       background: none;
@@ -371,14 +371,14 @@
     .mode-btn:focus-visible, .film-btn:focus-visible, .lens-reset:focus-visible, .dim-row input:focus-visible { outline: 1px solid var(--copper); outline-offset: 3px; }
 
     .film-list { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px; }
-    .film-btn { text-transform: none; letter-spacing: 0.2px; font-size: 11.5px; padding: 4px 0; }
+    .film-btn { text-transform: none; letter-spacing: 0.2px; font-size: 15.2px; padding: 4px 0; }
     .film-btn[aria-pressed="true"] { color: var(--copper); }
     .film-btn[aria-pressed="true"]::before { content: '\25AA\00a0'; color: var(--rubric); }
 
     .dim-row { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
     .dim-row input[type=checkbox] { accent-color: var(--rubric); margin: 0; }
     .dim-name { font-family: 'Fraunces', serif; font-size: 1.02rem; }
-    .dim-ends { display: flex; justify-content: space-between; font-family: 'Cormorant Unicase', serif; font-size: 10.5px; letter-spacing: 0.6px; color: var(--ink-dim); }
+    .dim-ends { display: flex; justify-content: space-between; font-family: 'Cormorant Unicase', serif; font-size: 13.9px; letter-spacing: 0.6px; color: var(--ink-dim); }
     .dim-row input[type=range] { width: 100%; accent-color: var(--copper); margin: 4px 0 2px; }
     .dim-row.off .dim-name, .dim-row.off .dim-ends { opacity: 0.45; }
     .dim-row.off input[type=range] { opacity: 0.35; }
@@ -386,11 +386,11 @@
 
     .results { margin-top: 26px; }
     .results-label, .map-label, .detail-label {
-      font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--rubric); display: block; margin-bottom: 10px;
+      font-family: 'Space Mono', monospace; font-size: 11.9px; letter-spacing: 2px; text-transform: uppercase; color: var(--rubric); display: block; margin-bottom: 10px;
     }
-    .result { display: grid; grid-template-columns: 1fr 92px; column-gap: 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule); cursor: pointer; background: none; border-left: 0; border-right: 0; border-top: 0; color: var(--ink); text-align: left; width: 100%; font: inherit; font-size: 0.98rem; }
+    .result { display: grid; grid-template-columns: 1fr 120px; column-gap: 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule); cursor: pointer; background: none; border-left: 0; border-right: 0; border-top: 0; color: var(--ink); text-align: left; width: 100%; font: inherit; font-size: 0.98rem; }
     .result:hover .result-t { color: var(--copper); }
-    .result-t small { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--ink-dim); letter-spacing: 1px; margin-left: 6px; }
+    .result-t small { font-family: 'Space Mono', monospace; font-size: 11.9px; color: var(--ink-dim); letter-spacing: 1px; margin-left: 6px; }
     .closeness { height: 1px; background: var(--rule); position: relative; }
     .closeness i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--copper); }
 
@@ -398,28 +398,28 @@
     .map .edge { stroke: var(--copper); }
     .map .node-dot { fill: var(--bg); stroke: var(--copper); }
     .map .node-dot.center { fill: var(--rubric); stroke: var(--rubric); }
-    .map text { font-family: 'Space Mono', monospace; font-size: 9px; fill: var(--ink-dim); letter-spacing: 0.4px; }
+    .map text { font-family: 'Space Mono', monospace; font-size: 11.9px; fill: var(--ink-dim); letter-spacing: 0.4px; }
     .map g.node { cursor: pointer; }
     .map g.node:hover text { fill: var(--ink); }
     .map-note { font-size: 0.8rem; color: var(--ink-dim); margin-top: 8px; line-height: 1.5; }
 
     .detail { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 26px; }
     .detail h3 { font-family: 'Fraunces', serif; font-weight: 420; font-size: 1.5rem; margin: 0 0 4px; }
-    .detail .meta { font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 1.4px; color: var(--ink-dim); text-transform: uppercase; margin-bottom: 18px; display: block; }
-    .reading { display: grid; grid-template-columns: 190px 1fr; column-gap: 28px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .detail .meta { font-family: 'Space Mono', monospace; font-size: 12.5px; letter-spacing: 1.4px; color: var(--ink-dim); text-transform: uppercase; margin-bottom: 18px; display: block; }
+    .reading { display: grid; grid-template-columns: 230px 1fr; column-gap: 28px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
     .reading-dim { font-family: 'Fraunces', serif; font-size: 0.98rem; }
     .scale { position: relative; height: 14px; margin-top: 8px; }
     .scale::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--rule); }
     .scale.blank::before { background: none; border-top: 1px dashed var(--rule); }
     .scale .mid { position: absolute; left: 50%; top: 3px; width: 1px; height: 9px; background: var(--rule); }
     .scale .mark { position: absolute; top: 3px; width: 7px; height: 9px; background: var(--rubric); transform: translateX(-50%); }
-    .scale-ends { display: flex; justify-content: space-between; font-family: 'Cormorant Unicase', serif; font-size: 9.5px; color: var(--ink-dim); }
+    .scale-ends { display: flex; justify-content: space-between; font-family: 'Cormorant Unicase', serif; font-size: 12.5px; color: var(--ink-dim); }
     .reading-q { font-style: italic; color: var(--ink); max-width: 60ch; }
     .reading-q.blank { font-style: normal; color: var(--ink-dim); font-size: 0.92rem; }
     .method { margin-top: 18px; font-size: 0.86rem; color: var(--ink-dim); max-width: 64ch; line-height: 1.6; }
 
     /* ---------- Workflow leaves ---------- */
-    .state { display: block; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.4px; color: var(--copper); margin-top: 6px; }
+    .state { display: block; font-family: 'Space Mono', monospace; font-size: 11.9px; letter-spacing: 1.4px; color: var(--copper); margin-top: 6px; }
     .entry a, .method a { color: var(--copper); text-decoration: none; border-bottom: 1px solid rgba(179,138,95,0.35); }
     .entry a:hover { border-bottom-color: var(--copper); }
 
@@ -465,7 +465,7 @@
         </div>
         <div class="map">
           <span class="map-label" id="map-label">Neighbours</span>
-          <svg id="lens-map" viewBox="0 0 330 300" role="img" aria-labelledby="map-label"></svg>
+          <svg id="lens-map" viewBox="0 0 440 380" role="img" aria-labelledby="map-label"></svg>
           <div class="map-note">Closer and heavier means the two films sit nearer on the dimensions both have a reading for. Click a name to re-centre.</div>
         </div>
         <div class="detail" id="detail" aria-live="polite"></div>
@@ -665,7 +665,7 @@
 
     <div class="footer">
       What the image does when you stay with it. &nbsp;·&nbsp; 15 FILMS INDEXED &nbsp;·&nbsp; 5 READINGS &nbsp;·&nbsp; 1 FILM IN THE MAKING
-      <div style="text-transform:none;letter-spacing:0;font-family:'EB Garamond',Georgia,serif;font-size:13.5px;color:var(--ink-dim);margin-top:16px;line-height:1.6;">
+      <div style="text-transform:none;letter-spacing:0;font-family:'EB Garamond',Georgia,serif;font-size:17px;color:var(--ink-dim);margin-top:16px;line-height:1.6;">
         Sai Charan &nbsp;·&nbsp; <a href="https://portfolios-chi-one.vercel.app/" style="color:var(--copper);text-decoration:none;">Finding the edge. Building the logic. →</a> &nbsp;·&nbsp; <a href="mailto:saicharan9977@gmail.com" style="color:var(--copper);text-decoration:none;">saicharan9977@gmail.com</a> &nbsp;·&nbsp; <a href="https://github.com/k-saicharan" style="color:var(--copper);text-decoration:none;">github.com/k-saicharan</a>
       </div>
     </div>
@@ -820,7 +820,7 @@
     function drawMap(items, centreLabel) {
       var svg = document.getElementById('lens-map'), NS = 'http://www.w3.org/2000/svg';
       while (svg.firstChild) svg.removeChild(svg.firstChild);
-      var cx = 165, cy = 150, top = items.slice(0, 7);
+      var cx = 220, cy = 190, top = items.slice(0, 7);
       function node(x, y, label, cls, id) {
         var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'node');
         var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', cls ? 5 : 3.5); c.setAttribute('class', 'node-dot' + (cls ? ' center' : ''));
@@ -833,8 +833,8 @@
       }
       top.forEach(function (it, i) {
         var a = -Math.PI / 2 + i * (2 * Math.PI / top.length);
-        var r = 48 + Math.min(it.d, 4) * 22;
-        it.x = cx + Math.cos(a) * r; it.y = cy + Math.sin(a) * r * 0.86;
+        var r = 92 + Math.min(it.d, 4) * 22;
+        it.x = cx + Math.cos(a) * r; it.y = cy + Math.sin(a) * r * 0.9;
         var ln = document.createElementNS(NS, 'line');
         ln.setAttribute('x1', cx); ln.setAttribute('y1', cy); ln.setAttribute('x2', it.x); ln.setAttribute('y2', it.y);
         ln.setAttribute('class', 'edge'); ln.setAttribute('stroke-width', (0.4 + Math.max(0, 1 - it.d / 5) * 2.4).toFixed(2));
