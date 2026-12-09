@@ -315,6 +315,118 @@
       .entry { grid-column: 1; padding-top: 20px; }
       .diagram { margin-bottom: 8px; }
     }
+
+    /* ---------- Section heads (lens, workflow) ---------- */
+    .section-head {
+      margin: 0 0 34px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+      max-width: 62ch;
+    }
+    .section-head .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--rubric);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-variation-settings: 'opsz' 96, 'wght' 380;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px;
+    }
+    .section-head p { margin: 0; color: var(--ink-dim); max-width: 58ch; }
+    .section-gap { margin-top: 110px; }
+
+    /* ---------- The Lens ---------- */
+    .lens { margin-bottom: 96px; }
+    .lens-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      column-gap: 40px;
+      row-gap: 28px;
+      align-items: start;
+    }
+    .mode-row { display: flex; gap: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--rule); }
+    .mode-btn, .film-btn, .lens-reset {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      background: none;
+      border: 0;
+      color: var(--ink-dim);
+      cursor: pointer;
+      padding: 8px 0;
+    }
+    .mode-btn[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--rubric); }
+    .mode-btn:hover, .film-btn:hover, .lens-reset:hover { color: var(--ink); }
+    .mode-btn:focus-visible, .film-btn:focus-visible, .lens-reset:focus-visible, .dim-row input:focus-visible { outline: 1px solid var(--copper); outline-offset: 3px; }
+
+    .film-list { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px; }
+    .film-btn { text-transform: none; letter-spacing: 0.2px; font-size: 11.5px; padding: 4px 0; }
+    .film-btn[aria-pressed="true"] { color: var(--copper); }
+    .film-btn[aria-pressed="true"]::before { content: '\25AA\00a0'; color: var(--rubric); }
+
+    .dim-row { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+    .dim-row input[type=checkbox] { accent-color: var(--rubric); margin: 0; }
+    .dim-name { font-family: 'Fraunces', serif; font-size: 1.02rem; }
+    .dim-ends { display: flex; justify-content: space-between; font-family: 'Cormorant Unicase', serif; font-size: 10.5px; letter-spacing: 0.6px; color: var(--ink-dim); }
+    .dim-row input[type=range] { width: 100%; accent-color: var(--copper); margin: 4px 0 2px; }
+    .dim-row.off .dim-name, .dim-row.off .dim-ends { opacity: 0.45; }
+    .dim-row.off input[type=range] { opacity: 0.35; }
+    .lens-reset { margin-top: 10px; }
+
+    .results { margin-top: 26px; }
+    .results-label, .map-label, .detail-label {
+      font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--rubric); display: block; margin-bottom: 10px;
+    }
+    .result { display: grid; grid-template-columns: 1fr 92px; column-gap: 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule); cursor: pointer; background: none; border-left: 0; border-right: 0; border-top: 0; color: var(--ink); text-align: left; width: 100%; font: inherit; font-size: 0.98rem; }
+    .result:hover .result-t { color: var(--copper); }
+    .result-t small { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--ink-dim); letter-spacing: 1px; margin-left: 6px; }
+    .closeness { height: 1px; background: var(--rule); position: relative; }
+    .closeness i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--copper); }
+
+    .map svg { width: 100%; height: auto; display: block; }
+    .map .edge { stroke: var(--copper); }
+    .map .node-dot { fill: var(--bg); stroke: var(--copper); }
+    .map .node-dot.center { fill: var(--rubric); stroke: var(--rubric); }
+    .map text { font-family: 'Space Mono', monospace; font-size: 9px; fill: var(--ink-dim); letter-spacing: 0.4px; }
+    .map g.node { cursor: pointer; }
+    .map g.node:hover text { fill: var(--ink); }
+    .map-note { font-size: 0.8rem; color: var(--ink-dim); margin-top: 8px; line-height: 1.5; }
+
+    .detail { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 26px; }
+    .detail h3 { font-family: 'Fraunces', serif; font-weight: 420; font-size: 1.5rem; margin: 0 0 4px; }
+    .detail .meta { font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 1.4px; color: var(--ink-dim); text-transform: uppercase; margin-bottom: 18px; display: block; }
+    .reading { display: grid; grid-template-columns: 190px 1fr; column-gap: 28px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .reading-dim { font-family: 'Fraunces', serif; font-size: 0.98rem; }
+    .scale { position: relative; height: 14px; margin-top: 8px; }
+    .scale::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--rule); }
+    .scale.blank::before { background: none; border-top: 1px dashed var(--rule); }
+    .scale .mid { position: absolute; left: 50%; top: 3px; width: 1px; height: 9px; background: var(--rule); }
+    .scale .mark { position: absolute; top: 3px; width: 7px; height: 9px; background: var(--rubric); transform: translateX(-50%); }
+    .scale-ends { display: flex; justify-content: space-between; font-family: 'Cormorant Unicase', serif; font-size: 9.5px; color: var(--ink-dim); }
+    .reading-q { font-style: italic; color: var(--ink); max-width: 60ch; }
+    .reading-q.blank { font-style: normal; color: var(--ink-dim); font-size: 0.92rem; }
+    .method { margin-top: 18px; font-size: 0.86rem; color: var(--ink-dim); max-width: 64ch; line-height: 1.6; }
+
+    /* ---------- Workflow leaves ---------- */
+    .state { display: block; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.4px; color: var(--copper); margin-top: 6px; }
+    .entry a, .method a { color: var(--copper); text-decoration: none; border-bottom: 1px solid rgba(179,138,95,0.35); }
+    .entry a:hover { border-bottom-color: var(--copper); }
+
+    @media (max-width: 860px) {
+      .lens-grid { grid-template-columns: 1fr; }
+      .reading { grid-template-columns: 1fr; row-gap: 6px; }
+    }
   </style>
 </head>
 <body>
@@ -325,6 +437,45 @@
       <span class="eyebrow">SAI CHARAN · OBSERVATIONAL CODEX</span>
       <h1 class="title">What the Image Does</h1>
       <div class="subtitle">What a frame holds when you stay with it. Notes on camera vision, emotion, and composition as thinking.</div>
+    </div>
+
+
+    <!-- The Lens: every film read on the same five dimensions -->
+    <section class="lens" id="lens" aria-labelledby="lens-title">
+      <div class="section-head">
+        <span class="eyebrow">The lens · 15 films · 5 dimensions</span>
+        <h2 id="lens-title">Every film, read on the same five questions</h2>
+        <p>These five dimensions come from how I actually write about films. Start from a film to see what sits near it, or set the dimensions to describe the film you are in the mood for.</p>
+      </div>
+      <div class="lens-grid">
+        <div class="lens-controls">
+          <div class="mode-row" role="group" aria-label="How to search">
+            <button type="button" class="mode-btn" data-mode="film" aria-pressed="true">Start from a film</button>
+            <button type="button" class="mode-btn" data-mode="describe" aria-pressed="false">Describe one</button>
+          </div>
+          <div id="mode-film" class="film-list" role="group" aria-label="Films"></div>
+          <div id="mode-describe" hidden>
+            <div id="dim-rows"></div>
+            <button type="button" class="lens-reset" id="lens-reset">Reset</button>
+          </div>
+          <div class="results" aria-live="polite">
+            <span class="results-label" id="results-label">Nearest</span>
+            <div id="results"></div>
+          </div>
+        </div>
+        <div class="map">
+          <span class="map-label" id="map-label">Neighbours</span>
+          <svg id="lens-map" viewBox="0 0 330 300" role="img" aria-labelledby="map-label"></svg>
+          <div class="map-note">Closer and heavier means the two films sit nearer on the dimensions both have a reading for. Click a name to re-centre.</div>
+        </div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+      <p class="method">How it is scored: each number is a reading of my own notes on the film, made with AI from my reviews and my film conversations with agents, and every number shows the line of mine it rests on. A blank means I have not written about that side of the film. With fifteen films the map is a sketch, and it grows each time I write one up.</p>
+    </section>
+
+    <div class="section-head">
+      <span class="eyebrow">Readings</span>
+      <h2>What the image does when you stay with it</h2>
     </div>
 
     <!-- Entry 1 -->
@@ -426,12 +577,320 @@
       </div>
     </div>
 
+
+    <div class="section-head section-gap" id="building">
+      <span class="eyebrow">The other direction · One Row Below</span>
+      <h2>The film I am making</h2>
+      <p>The screenplay is that attention pointed the other way, at frames I am building instead of ones I am reading. Each piece below is separate, and each shows the state it is in.</p>
+    </div>
+
+    <div class="leaf">
+      <article class="entry">
+        <h2>A feature screenplay, written scene by scene</h2>
+        <p><em>One Row Below</em> is my first feature, about 97 pages. I wrote it in about three months with no prior screenwriting experience, and logged every session. It is WGA registered and has been submitted to Austin Film Festival and NI Screen New Writer Focus 2026/27.</p>
+      </article>
+      <div class="margin-zone">
+        <span class="plate">SCREENPLAY</span>
+        <span class="spec">~97 PAGES</span>
+        <span class="state">WGA REGISTERED · SUBMITTED</span>
+      </div>
+    </div>
+
+    <div class="leaf">
+      <article class="entry">
+        <h2>The model translates. The vision stays mine.</h2>
+        <p>I describe what I see, ask it to put that into the correct technical language, and correct it until it is right. The model never gets to originate the vision. It only translates one I already have.</p>
+        <p>Partway through I noticed the back-and-forth had a shape: orient on the material, get the raw vision down, ask only what is genuinely ambiguous, write the full plan, wait for a lock, then draft. I pulled that shape out and published it as an open workflow, <a href="https://github.com/k-saicharan/accordion">Accordion</a>.</p>
+      </article>
+      <div class="margin-zone">
+        <span class="plate">ACCORDION</span>
+        <span class="spec">SCRIPTMENT FIRST</span>
+        <span class="state">PUBLIC REPO</span>
+        <div class="diagram diagram-gap" aria-hidden="true"><div class="circle left"></div><div class="circle right"></div><div class="gap"></div></div>
+      </div>
+    </div>
+
+    <div class="leaf">
+      <article class="entry">
+        <h2>One continuity pass across four scenes</h2>
+        <p>I ran a sound and hearing-aid consistency check across four consecutive scenes: which camera angles are allowed to carry sound, which have to stay silent, when a detail can be revealed and when it has to stay hidden. Seven discrepancies surfaced and were fixed in that one pass, at the screenplay stage.</p>
+      </article>
+      <div class="margin-zone">
+        <span class="plate">CONTINUITY</span>
+        <span class="spec">4 SCENES · 7 FIXED</span>
+        <span class="state">SCREENPLAY STAGE</span>
+        <div class="diagram diagram-threshold" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="leaf">
+      <article class="entry">
+        <h2>Storyboards for the opening</h2>
+        <p>A storyboarding skill takes the screenplay to a shot list, then to image prompts, then to panels that I direct and correct. It has boarded Scene 1 and Scene 1A in 10 panels, with the motifs and framing kept. The remaining scenes are boarded the same way, one at a time.</p>
+      </article>
+      <div class="margin-zone">
+        <span class="plate">PREVIZ</span>
+        <span class="spec">10 PANELS</span>
+        <span class="state">2 OF 31+ SCENES</span>
+        <div class="diagram diagram-frame" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="leaf">
+      <article class="entry">
+        <h2>Stem Studio, for sound reference</h2>
+        <p>Working on music and sound references, I wanted a private way to pull a track apart into vocals, drums, bass, guitar, piano and the rest, loop a section, slow it down without shifting pitch, and export stems or MIDI. <a href="https://stem-studio-sai.vercel.app">Stem Studio</a> runs a six-stem separation model in the browser, so the audio never leaves the device.</p>
+        <p class="gloss">Measured on the MUSDB18 test set: vocals 8.81 dB, drums 9.19 dB, bass 8.36 dB (median SDR).</p>
+      </article>
+      <div class="margin-zone">
+        <span class="plate">STEM STUDIO</span>
+        <span class="spec">6 STEMS · ON DEVICE</span>
+        <span class="state">LIVE</span>
+        <div class="diagram diagram-wave" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="leaf">
+      <article class="entry">
+        <h2>Slate, a screenplay format agents can read</h2>
+        <p>One source with many renders, stable IDs from fragment to shot, and beat-level keys for view, sound, withhold, reveal and motif, so continuity lives in the file itself. Scene 1A is the first scene converted into it.</p>
+      </article>
+      <div class="margin-zone">
+        <span class="plate">SLATE</span>
+        <span class="spec">FORMAT SPEC</span>
+        <span class="state">1 SCENE CONVERTED</span>
+        <div class="diagram diagram-grid" aria-hidden="true"></div>
+      </div>
+    </div>
+
     <div class="footer">
-      What the image does when you stay with it. &nbsp;·&nbsp; 5 LOGS REGISTERED
+      What the image does when you stay with it. &nbsp;·&nbsp; 15 FILMS INDEXED &nbsp;·&nbsp; 5 READINGS &nbsp;·&nbsp; 1 FILM IN THE MAKING
       <div style="text-transform:none;letter-spacing:0;font-family:'EB Garamond',Georgia,serif;font-size:13.5px;color:var(--ink-dim);margin-top:16px;line-height:1.6;">
         Sai Charan &nbsp;·&nbsp; <a href="https://portfolios-chi-one.vercel.app/" style="color:var(--copper);text-decoration:none;">Finding the edge. Building the logic. →</a> &nbsp;·&nbsp; <a href="mailto:saicharan9977@gmail.com" style="color:var(--copper);text-decoration:none;">saicharan9977@gmail.com</a> &nbsp;·&nbsp; <a href="https://github.com/k-saicharan" style="color:var(--copper);text-decoration:none;">github.com/k-saicharan</a>
       </div>
     </div>
   </div>
+
+  <script type="application/json" id="lens-data">{
+ "dims": [
+  {"k":"land","name":"When it lands","lo":"In the seat","hi":"After the screen goes dark"},
+  {"k":"frame","name":"What carries it","lo":"Story and performance","hi":"The frame itself"},
+  {"k":"limit","name":"How far the need goes","lo":"Ordinary want","hi":"Past the limit"},
+  {"k":"rewrite","name":"The other version","lo":"Watched it as made","hi":"Rewrote it while watching"},
+  {"k":"contact","name":"Distance","lo":"Held at a distance","hi":"On the body"}
+ ],
+ "films": [
+  {"id":"blue-velvet","t":"Blue Velvet","y":"1986","by":"David Lynch","src":"Review",
+   "s":{"land":4,"frame":2,"limit":3,"rewrite":null,"contact":null},
+   "q":{"land":"Even though I did not feel anything while watching the movie, but after finishing the movie, I really felt something.",
+        "frame":"The film does not hand me the mechanism in a blunt way. It makes me feel it through mood, distortion, and the polluted underside of longing.",
+        "limit":"I was also tracing what happens when desire can no longer remain just desire."}},
+  {"id":"realm","t":"In the Realm of the Senses","y":"1976","by":"Nagisa Oshima","src":"Review",
+   "s":{"land":null,"frame":2,"limit":4,"rewrite":null,"contact":4},
+   "q":{"frame":"the close-up on her face made me feel that she was still inside the same current of euphoria, only through another route.",
+        "limit":"if this is already the peak, then what is beyond it?",
+        "contact":"the film strips away distance and leaves me face to face with a relationship that keeps asking the same question again and again"}},
+  {"id":"matador","t":"Matador","y":"1986","by":"Pedro Almodóvar","src":"Review",
+   "s":{"land":null,"frame":2,"limit":4,"rewrite":null,"contact":-2},
+   "q":{"frame":"It is not just naked intensity. It becomes choreography.",
+        "limit":"The body is still asking for more than the body should need.",
+        "contact":"It has style, ritual, performance, distance."}},
+  {"id":"mangalavaaram","t":"Mangalavaaram","y":"2023","by":"Ajay Bhupathi","src":"Review",
+   "s":{"land":null,"frame":null,"limit":3,"rewrite":null,"contact":3},
+   "q":{"limit":"Instead of asking how far someone will go to intensify the moment, this film also asks what someone will do when they need to stop the sensation, cut the circuit, escape the overwhelming charge.",
+        "contact":"That is why I keep remembering the rubber band detail."}},
+  {"id":"goodfellas","t":"Goodfellas","y":"1990","by":"Martin Scorsese","src":"Review and a conversation with Pie",
+   "s":{"land":null,"frame":4,"limit":null,"rewrite":3,"contact":4},
+   "q":{"frame":"the point of view framing is itself so eerie that make you feel something when the angle from point of view is switching to the person holding it.",
+        "rewrite":"if it's not how it was designed by Mr. Scorsese then I think it's a thing I will adapt as a thing that I learned from this watch.",
+        "contact":"hands refuse the tool, violence wants contact."}},
+  {"id":"no-other-choice","t":"No Other Choice","y":"2025","by":"","src":"Review",
+   "s":{"land":null,"frame":4,"limit":null,"rewrite":3,"contact":2},
+   "q":{"frame":"the car in the middle of the frame and the beautiful tree (fall season) shedding leaves in the scenery on the left of the screen is top notch.",
+        "rewrite":"The pov of character drinking from the glass is almost same what i have written down to use it one of my stories.",
+        "contact":"Picking out the tooth that is troubling the character from the start of the movie with \"Pliers\""}},
+  {"id":"obsession","t":"Obsession","y":"2026","by":"","src":"Review",
+   "s":{"land":-3,"frame":3,"limit":3,"rewrite":null,"contact":2},
+   "q":{"land":"I laughed almost the entire film.",
+        "frame":"most of the time I’m just with the characters’ faces, not distracted by big wide shots or overdesigned locations.",
+        "limit":"How much do you want a person? How much do you want to be loved by a person? To what extent?",
+        "contact":"When the girl stabs herself in the face with the broken glass, it’s like a really funny thing for me."}},
+  {"id":"peddi","t":"Peddi","y":"2026","by":"","src":"Review",
+   "s":{"land":-3,"frame":-2,"limit":null,"rewrite":4,"contact":3},
+   "q":{"land":"that's a real twisted thing that I did not expect for and that's a real good thing which I think bought the movie home.",
+        "frame":"the movie should have entirely focused as a story on the second half",
+        "rewrite":"what if the two teams together would let him win",
+        "contact":"the train that's coming ramming on the side track hits the leg and swings the leg into the air."}},
+  {"id":"tuner","t":"Tuner","y":"2026","by":"","src":"Review",
+   "s":{"land":-3,"frame":-3,"limit":null,"rewrite":3,"contact":1},
+   "q":{"land":"I called the whole film about fifteen minutes in.",
+        "frame":"Predictable structure. Two good scenes. The argument earns the film.",
+        "rewrite":"I thought the whole film was building toward Nicky delivering that ending",
+        "contact":"It doesn't go that far. A scar, not the full thing."}},
+  {"id":"bullitt","t":"Bullitt","y":"1968","by":"","src":"Review",
+   "s":{"land":null,"frame":-2,"limit":null,"rewrite":null,"contact":-4},
+   "q":{"frame":"The talking of the doctors while they are treating the guy who shot felt so real.",
+        "contact":"we see no kind of reaction in his facial expressons, no matter what happens in the movie"}},
+  {"id":"hamnet","t":"Hamnet","y":"2025","by":"","src":"Review",
+   "s":{"land":null,"frame":3,"limit":null,"rewrite":null,"contact":null},
+   "q":{"frame":"combination of two dark colors yet very pleasant and noticeable"}},
+  {"id":"bone-temple","t":"28 Years Later: The Bone Temple","y":"2026","by":"","src":"Review",
+   "s":{"land":null,"frame":-2,"limit":null,"rewrite":null,"contact":2},
+   "q":{"frame":"the acting and makeup was topnotch.",
+        "contact":"it's very good to see how the character got there and human experiences can change/rewire the brain."}},
+  {"id":"backrooms","t":"Backrooms","y":"2026","by":"","src":"Review",
+   "s":{"land":null,"frame":null,"limit":2,"rewrite":null,"contact":2},
+   "q":{"limit":"A man who wants sympathy and pity but don't want to receive","contact":"ends with biting his own shoulder as to start with."}},
+  {"id":"deliverance","t":"Deliverance","y":"1972","by":"John Boorman","src":"A conversation with Grok, reading Cinema Speculation",
+   "s":{"land":3,"frame":null,"limit":null,"rewrite":4,"contact":null},
+   "q":{"land":"I did not feel that when I was watching the movie. I felt that when I read the book.",
+        "rewrite":"the characters will have to go back to their real life or regular life after this incident. So, what exactly they would do?"}},
+  {"id":"barry-lyndon","t":"Barry Lyndon","y":"1975","by":"Stanley Kubrick","src":"A conversation with Grok",
+   "s":{"land":null,"frame":4,"limit":null,"rewrite":2,"contact":null},
+   "q":{"frame":"I did like the wide angles in Stanley Kubrick movies, especially Barry Lyndon.",
+        "rewrite":"I want to integrate that whole filmography of Stanley Kubrick in my movie or in my story"}}
+ ]
+}
+</script>
+  <script>
+  (function () {
+    var D = JSON.parse(document.getElementById('lens-data').textContent);
+    var dims = D.dims, films = D.films;
+    var byId = {}; films.forEach(function (f) { byId[f.id] = f; });
+    var state = { mode: 'film', sel: 'goodfellas', on: {}, val: {} };
+    dims.forEach(function (d) { state.on[d.k] = false; state.val[d.k] = 0; });
+    state.on.frame = true; state.val.frame = 3; state.on.limit = true; state.val.limit = 3;
+
+    function dist(a, b) {
+      var n = 0, sum = 0;
+      dims.forEach(function (d) {
+        var x = a.s[d.k], y = b.s[d.k];
+        if (x !== null && y !== null) { n++; sum += (x - y) * (x - y); }
+      });
+      return n >= 2 ? { d: Math.sqrt(sum / n), n: n } : null;
+    }
+    function describeDist(f) {
+      var n = 0, sum = 0, want = 0;
+      dims.forEach(function (d) {
+        if (!state.on[d.k]) return; want++;
+        var x = f.s[d.k]; if (x === null) return;
+        n++; sum += (x - state.val[d.k]) * (x - state.val[d.k]);
+      });
+      return n ? { d: Math.sqrt(sum / n), n: n, want: want } : null;
+    }
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+    var list = document.getElementById('mode-film');
+    films.forEach(function (f) {
+      var b = el('button', 'film-btn', f.t); b.type = 'button'; b.dataset.id = f.id;
+      b.addEventListener('click', function () { state.sel = f.id; render(); });
+      list.appendChild(b);
+    });
+    var rows = document.getElementById('dim-rows');
+    dims.forEach(function (d) {
+      var r = el('div', 'dim-row'); r.dataset.k = d.k;
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'use-' + d.k; cb.setAttribute('aria-label', 'Use ' + d.name);
+      var box = el('div');
+      var lab = el('label', 'dim-name', d.name); lab.htmlFor = 'rng-' + d.k;
+      var rng = document.createElement('input'); rng.type = 'range'; rng.min = -4; rng.max = 4; rng.step = 1; rng.id = 'rng-' + d.k;
+      var ends = el('div', 'dim-ends'); ends.appendChild(el('span', '', d.lo)); ends.appendChild(el('span', '', d.hi));
+      box.appendChild(lab); box.appendChild(rng); box.appendChild(ends);
+      r.appendChild(cb); r.appendChild(box); rows.appendChild(r);
+      cb.addEventListener('change', function () { state.on[d.k] = cb.checked; render(); });
+      rng.addEventListener('input', function () { state.val[d.k] = +rng.value; state.on[d.k] = true; render(); });
+    });
+    document.getElementById('lens-reset').addEventListener('click', function () {
+      dims.forEach(function (d) { state.on[d.k] = false; state.val[d.k] = 0; }); render();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.mode-btn'), function (b) {
+      b.addEventListener('click', function () { state.mode = b.dataset.mode; render(); });
+    });
+
+    function ranked() {
+      if (state.mode === 'film') {
+        var c = byId[state.sel];
+        return films.filter(function (f) { return f.id !== c.id; })
+          .map(function (f) { var r = dist(c, f); return r ? { f: f, d: r.d, n: r.n } : null; })
+          .filter(Boolean).sort(function (a, b) { return a.d - b.d || b.n - a.n; });
+      }
+      return films.map(function (f) { var r = describeDist(f); return r ? { f: f, d: r.d, n: r.n, want: r.want } : null; })
+        .filter(Boolean).sort(function (a, b) { return (a.d + (a.want - a.n)) - (b.d + (b.want - b.n)); });
+    }
+
+    function drawMap(items, centreLabel) {
+      var svg = document.getElementById('lens-map'), NS = 'http://www.w3.org/2000/svg';
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var cx = 165, cy = 150, top = items.slice(0, 7);
+      function node(x, y, label, cls, id) {
+        var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'node');
+        var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', cls ? 5 : 3.5); c.setAttribute('class', 'node-dot' + (cls ? ' center' : ''));
+        var t = document.createElementNS(NS, 'text'); t.setAttribute('x', x); t.setAttribute('y', cls ? y - 11 : y + (y < cy ? -9 : 15)); t.setAttribute('text-anchor', 'middle'); t.textContent = label;
+        g.appendChild(c); g.appendChild(t);
+        svg.appendChild(g);
+        try { var bb = t.getBBox(); var bg = document.createElementNS(NS, 'rect'); bg.setAttribute('x', bb.x - 3); bg.setAttribute('y', bb.y - 1); bg.setAttribute('width', bb.width + 6); bg.setAttribute('height', bb.height + 2); bg.setAttribute('fill', '#14120f'); g.insertBefore(bg, t); } catch (e) {}
+        if (id) g.addEventListener('click', function () { state.mode = 'film'; state.sel = id; render(); });
+        svg.appendChild(g);
+      }
+      top.forEach(function (it, i) {
+        var a = -Math.PI / 2 + i * (2 * Math.PI / top.length);
+        var r = 48 + Math.min(it.d, 4) * 22;
+        it.x = cx + Math.cos(a) * r; it.y = cy + Math.sin(a) * r * 0.86;
+        var ln = document.createElementNS(NS, 'line');
+        ln.setAttribute('x1', cx); ln.setAttribute('y1', cy); ln.setAttribute('x2', it.x); ln.setAttribute('y2', it.y);
+        ln.setAttribute('class', 'edge'); ln.setAttribute('stroke-width', (0.4 + Math.max(0, 1 - it.d / 5) * 2.4).toFixed(2));
+        ln.setAttribute('stroke-opacity', (0.25 + Math.max(0, 1 - it.d / 5) * 0.6).toFixed(2));
+        svg.appendChild(ln);
+      });
+      top.forEach(function (it) { node(it.x, it.y, short(it.f.t), false, it.f.id); });
+      node(cx, cy, short(centreLabel), true, null);
+    }
+    function short(t) { return t.length > 22 ? t.slice(0, 21) + '…' : t; }
+
+    function renderDetail(f) {
+      var box = document.getElementById('detail'); box.innerHTML = '';
+      box.appendChild(el('span', 'detail-label', 'Reading'));
+      box.appendChild(el('h3', '', f.t));
+      box.appendChild(el('span', 'meta', [f.y, f.by].filter(Boolean).join(' · ') + ' · from: ' + f.src));
+      dims.forEach(function (d) {
+        var v = f.s[d.k], row = el('div', 'reading');
+        var left = el('div'); left.appendChild(el('div', 'reading-dim', d.name));
+        var sc = el('div', 'scale' + (v === null ? ' blank' : '')); sc.appendChild(el('span', 'mid'));
+        if (v !== null) { var m = el('span', 'mark'); m.style.left = ((v + 4) / 8 * 100) + '%'; sc.appendChild(m); sc.setAttribute('aria-label', d.name + ': ' + v + ' on a scale from -4 (' + d.lo + ') to +4 (' + d.hi + ')'); sc.setAttribute('role', 'img'); }
+        var ends = el('div', 'scale-ends'); ends.appendChild(el('span', '', d.lo)); ends.appendChild(el('span', '', d.hi));
+        left.appendChild(sc); left.appendChild(ends);
+        var q = v === null ? el('div', 'reading-q blank', 'Not written about yet.') : el('div', 'reading-q', '“' + f.q[d.k] + '”');
+        row.appendChild(left); row.appendChild(q); box.appendChild(row);
+      });
+    }
+
+    function render() {
+      Array.prototype.forEach.call(document.querySelectorAll('.mode-btn'), function (b) { b.setAttribute('aria-pressed', b.dataset.mode === state.mode); });
+      document.getElementById('mode-film').hidden = state.mode !== 'film';
+      document.getElementById('mode-describe').hidden = state.mode !== 'describe';
+      Array.prototype.forEach.call(document.querySelectorAll('.film-btn'), function (b) { b.setAttribute('aria-pressed', state.mode === 'film' && b.dataset.id === state.sel); });
+      Array.prototype.forEach.call(document.querySelectorAll('.dim-row'), function (r) {
+        var k = r.dataset.k; r.classList.toggle('off', !state.on[k]);
+        r.querySelector('input[type=checkbox]').checked = state.on[k];
+        r.querySelector('input[type=range]').value = state.val[k];
+      });
+      var items = ranked(), res = document.getElementById('results'); res.innerHTML = '';
+      var anyOn = dims.some(function (d) { return state.on[d.k]; });
+      document.getElementById('results-label').textContent = state.mode === 'film' ? 'Nearest to ' + byId[state.sel].t : 'Closest to your description';
+      if (state.mode === 'describe' && !anyOn) { res.appendChild(el('div', 'map-note', 'Turn on at least one dimension.')); drawMap([], 'Your description'); return; }
+      items.slice(0, 6).forEach(function (it) {
+        var b = el('button', 'result'); b.type = 'button';
+        var t = el('span', 'result-t', it.f.t); t.appendChild(el('small', '', it.n + ' shared'));
+        var bar = el('span', 'closeness'); var i = el('i'); i.style.width = Math.max(4, (1 - Math.min(it.d, 8) / 8) * 100) + '%'; bar.appendChild(i);
+        b.appendChild(t); b.appendChild(bar);
+        b.addEventListener('click', function () { state.mode = 'film'; state.sel = it.f.id; render(); });
+        res.appendChild(b);
+      });
+      if (!items.length) res.appendChild(el('div', 'map-note', 'No film shares two readings with this one yet.'));
+      drawMap(items, state.mode === 'film' ? byId[state.sel].t : 'Your description');
+      renderDetail(state.mode === 'film' ? byId[state.sel] : (items[0] ? items[0].f : byId[state.sel]));
+    }
+    render();
+  })();
+  </script>
 </body>
 </html>
