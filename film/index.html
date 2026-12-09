@@ -70,7 +70,7 @@
 
     .masthead .eyebrow {
       font-family: 'Space Mono', monospace;
-      font-size: 0.694rem;
+      font-size: max(0.694rem, 12px);
       letter-spacing: 3.2px;
       text-transform: uppercase;
       color: var(--rubric);
@@ -131,7 +131,7 @@
 
     .plate {
       font-family: 'Cormorant Unicase', serif;
-      font-size: 0.733rem;
+      font-size: max(0.733rem, 12px);
       letter-spacing: 2.6px;
       color: var(--rubric);
       display: block;
@@ -141,7 +141,7 @@
     .spec {
       display: block;
       font-family: 'Space Mono', monospace;
-      font-size: 0.661rem;
+      font-size: max(0.661rem, 12px);
       letter-spacing: 1.4px;
       color: var(--ink-dim);
       margin: 2px 0;
@@ -296,7 +296,7 @@
       padding-top: 26px;
       border-top: 1px solid var(--rule);
       font-family: 'Space Mono', monospace;
-      font-size: 0.694rem;
+      font-size: max(0.694rem, 12px);
       letter-spacing: 1.9px;
       text-transform: uppercase;
       color: var(--ink-dim);
@@ -326,7 +326,7 @@
     }
     .section-head .eyebrow {
       font-family: 'Space Mono', monospace;
-      font-size: 0.694rem;
+      font-size: max(0.694rem, 12px);
       letter-spacing: 3.2px;
       text-transform: uppercase;
       color: var(--rubric);
@@ -358,7 +358,7 @@
     .mode-row { display: flex; gap: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--rule); }
     .mode-btn, .film-btn, .lens-reset {
       font-family: 'Space Mono', monospace;
-      font-size: 0.733rem;
+      font-size: max(0.733rem, 12px);
       letter-spacing: 1.6px;
       text-transform: uppercase;
       background: none;
@@ -387,11 +387,11 @@
 
     .results { margin-top: 26px; }
     .results-label, .map-label, .detail-label {
-      font-family: 'Space Mono', monospace; font-size: 0.661rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rubric); display: block; margin-bottom: 10px;
+      font-family: 'Space Mono', monospace; font-size: max(0.661rem, 12px); letter-spacing: 2px; text-transform: uppercase; color: var(--rubric); display: block; margin-bottom: 10px;
     }
     .result { display: grid; grid-template-columns: 1fr 7rem; column-gap: 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule); cursor: pointer; background: none; border-left: 0; border-right: 0; border-top: 0; color: var(--ink); text-align: left; width: 100%; font: inherit; font-size: 0.98rem; }
     .result:hover .result-t { color: var(--copper); }
-    .result-t small { font-family: 'Space Mono', monospace; font-size: 0.661rem; color: var(--ink-dim); letter-spacing: 1px; margin-left: 6px; }
+    .result-t small { font-family: 'Space Mono', monospace; font-size: max(0.661rem, 12px); color: var(--ink-dim); letter-spacing: 1px; margin-left: 6px; }
     .closeness { height: 1px; background: var(--rule); position: relative; }
     .closeness i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--copper); }
 
@@ -406,7 +406,7 @@
 
     .detail { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 26px; }
     .detail h3 { font-family: 'Fraunces', serif; font-weight: 420; font-size: 1.5rem; margin: 0 0 4px; }
-    .detail .meta { font-family: 'Space Mono', monospace; font-size: 0.694rem; letter-spacing: 1.4px; color: var(--ink-dim); text-transform: uppercase; margin-bottom: 18px; display: block; }
+    .detail .meta { font-family: 'Space Mono', monospace; font-size: max(0.694rem, 12px); letter-spacing: 1.4px; color: var(--ink-dim); text-transform: uppercase; margin-bottom: 18px; display: block; }
     .reading { display: grid; grid-template-columns: 13rem 1fr; column-gap: 28px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
     .reading-dim { font-family: 'Fraunces', serif; font-size: 0.98rem; }
     .scale { position: relative; height: 14px; margin-top: 8px; }
@@ -414,16 +414,20 @@
     .scale.blank::before { background: none; border-top: 1px dashed var(--rule); }
     .scale .mid { position: absolute; left: 50%; top: 3px; width: 1px; height: 9px; background: var(--rule); }
     .scale .mark { position: absolute; top: 3px; width: 7px; height: 9px; background: var(--rubric); transform: translateX(-50%); }
-    .scale-ends { display: flex; justify-content: space-between; font-family: 'Cormorant Unicase', serif; font-size: 0.694rem; color: var(--ink-dim); }
+    .scale-ends { display: flex; justify-content: space-between; font-family: 'Cormorant Unicase', serif; font-size: max(0.694rem, 12px); color: var(--ink-dim); }
     .reading-q { font-style: italic; color: var(--ink); max-width: 60ch; }
     .reading-q.blank { font-style: normal; color: var(--ink-dim); font-size: 0.92rem; }
     .method { margin-top: 18px; font-size: 0.86rem; color: var(--ink-dim); max-width: 64ch; line-height: 1.6; }
 
     /* ---------- Workflow leaves ---------- */
-    .state { display: block; font-family: 'Space Mono', monospace; font-size: 0.661rem; letter-spacing: 1.4px; color: var(--copper); margin-top: 6px; }
+    .state { display: block; font-family: 'Space Mono', monospace; font-size: max(0.661rem, 12px); letter-spacing: 1.4px; color: var(--copper); margin-top: 6px; }
     .entry a, .method a { color: var(--copper); text-decoration: none; border-bottom: 1px solid rgba(179,138,95,0.35); }
     .entry a:hover { border-bottom-color: var(--copper); }
 
+    @media (pointer: coarse), (max-width: 860px) {
+      .film-btn { padding: 11px 0; }
+      .mode-btn { min-height: 44px; }
+    }
     @media (max-width: 860px) {
       .lens-grid { grid-template-columns: 1fr; }
       .reading { grid-template-columns: 1fr; row-gap: 6px; }
