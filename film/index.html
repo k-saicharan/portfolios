@@ -14,6 +14,7 @@
       --ink-dim: #a89e8e;
       --rule: rgba(232, 224, 210, 0.09);
       --rubric: #9c4634;
+      --rubric-text: #c8644d; /* rust as text: 4.6:1 on --bg. --rubric is for marks and rules only */
       --copper: #b38a5f;
       --margin-w: 15rem;
     }
@@ -73,7 +74,7 @@
       font-size: max(0.694rem, 12px);
       letter-spacing: 3.2px;
       text-transform: uppercase;
-      color: var(--rubric);
+      color: var(--rubric-text);
       margin-bottom: 16px;
       display: block;
     }
@@ -133,7 +134,7 @@
       font-family: 'Cormorant Unicase', serif;
       font-size: max(0.733rem, 12px);
       letter-spacing: 2.6px;
-      color: var(--rubric);
+      color: var(--rubric-text);
       display: block;
       margin-bottom: 6px;
     }
@@ -217,7 +218,7 @@
       left: 38px;
       top: -13px;
       font-size: 0.956rem;
-      color: var(--rubric);
+      color: var(--rubric-text);
       font-family: 'Space Mono', monospace;
     }
 
@@ -329,7 +330,7 @@
       font-size: max(0.694rem, 12px);
       letter-spacing: 3.2px;
       text-transform: uppercase;
-      color: var(--rubric);
+      color: var(--rubric-text);
       display: block;
       margin-bottom: 12px;
     }
@@ -374,7 +375,7 @@
     .film-list { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px; }
     .film-btn { text-transform: none; letter-spacing: 0.2px; font-size: 0.844rem; padding: 4px 0; }
     .film-btn[aria-pressed="true"] { color: var(--copper); }
-    .film-btn[aria-pressed="true"]::before { content: '\25AA\00a0'; color: var(--rubric); }
+    .film-btn[aria-pressed="true"]::before { content: '\25AA\00a0'; color: var(--rubric-text); }
 
     .dim-row { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
     .dim-row input[type=checkbox] { accent-color: var(--rubric); margin: 0; }
@@ -387,7 +388,7 @@
 
     .results { margin-top: 26px; }
     .results-label, .map-label, .detail-label {
-      font-family: 'Space Mono', monospace; font-size: max(0.661rem, 12px); letter-spacing: 2px; text-transform: uppercase; color: var(--rubric); display: block; margin-bottom: 10px;
+      font-family: 'Space Mono', monospace; font-size: max(0.661rem, 12px); letter-spacing: 2px; text-transform: uppercase; color: var(--rubric-text); display: block; margin-bottom: 10px;
     }
     .result { display: grid; grid-template-columns: 1fr 7rem; column-gap: 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule); cursor: pointer; background: none; border-left: 0; border-right: 0; border-top: 0; color: var(--ink); text-align: left; width: 100%; font: inherit; font-size: 0.98rem; }
     .result:hover .result-t { color: var(--copper); }
