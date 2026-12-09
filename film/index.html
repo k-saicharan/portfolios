@@ -414,7 +414,8 @@
     .scale.blank::before { background: none; border-top: 1px dashed var(--rule); }
     .scale .mid { position: absolute; left: 50%; top: 3px; width: 1px; height: 9px; background: var(--rule); }
     .scale .mark { position: absolute; top: 3px; width: 7px; height: 9px; background: var(--rubric); transform: translateX(-50%); }
-    .scale-ends { display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; letter-spacing: 0.3px; font-family: 'Space Mono', monospace; font-size: max(0.694rem, 12px); color: var(--ink-dim); }
+    .scale-ends span:last-child { text-align: right; }
+    .scale-ends { display: flex; justify-content: space-between; gap: 10px; letter-spacing: 0.3px; line-height: 1.35; font-family: 'Space Mono', monospace; font-size: max(0.694rem, 12px); color: var(--ink-dim); }
     .reading-q { font-style: italic; color: var(--ink); max-width: 60ch; }
     .reading-q.blank { font-style: normal; color: var(--ink-dim); font-size: 0.92rem; }
     .method { margin-top: 18px; font-size: 0.86rem; color: var(--ink-dim); max-width: 64ch; line-height: 1.6; }
